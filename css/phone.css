@@ -1,0 +1,160 @@
+/* The live app preview (js/phone.js). Sizes are the app's own (lib/main.dart). */
+.phone-frame {
+  position: relative;
+  width: min(100%, 390px);
+  min-width: 0;
+  height: fit-content;
+  padding: 16px 12px 24px;
+  border: 2px solid var(--hairline);
+  border-radius: 44px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 16px/1.43 var(--font);
+  text-align: left;
+  /* Lets the big figure and the swatches adapt to the frame, not the window.
+     A container ignores its content's width, so it needs one of its own. */
+  container-type: inline-size;
+  contain-intrinsic-inline-size: 390px;
+}
+
+.phone-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* Only for screen readers. */
+.phone-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Date, Passed / Left */
+.phone-header { display: flex; align-items: center; padding-left: 12px; font-size: 14px; }
+.phone-date { flex: 1; min-width: 0; color: var(--muted); }
+.phone-options { display: flex; }
+.phone-option { min-width: 48px; min-height: 48px; padding: 0 12px; color: var(--muted); font-weight: 500; }
+.phone-option span { display: inline-block; padding: 5px 0 3px; border-bottom: 2px solid transparent; }
+.phone-option:hover, .phone-option[aria-pressed="true"] { color: var(--ink); }
+.phone-option[aria-pressed="true"] span { border-color: var(--accent); }
+
+/* Year */
+.phone-year { padding: 30px 12px 14px; margin-bottom: 12px; }
+.phone-figure {
+  font-size: 80px;
+  /* Shrinks in a narrow frame, so "364d 23h" still fits. */
+  font-size: min(80px, 24cqi);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.0375em;
+  white-space: nowrap;
+}
+.phone-figure span:nth-child(even) { color: var(--muted); font-size: 0.5em; letter-spacing: 0; }
+.phone-caption { margin: 8px 0 28px; color: var(--muted); font-size: 17px; }
+.phone-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.phone-current { color: var(--ink); font-weight: 700; }
+
+/* Today, This week, the month and the countdown */
+.phone-row { padding: 14px 12px; }
+.phone-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
+  margin-bottom: 12px;
+}
+.phone-value { color: var(--muted); }
+.phone-bar { height: 4px; overflow: hidden; border-radius: 2px; background: var(--track); }
+/* Slid in from the left instead of stretched, which keeps its end round. */
+.phone-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: translateX(calc((var(--part, 0) - 1) * 100%));
+}
+
+.phone-heading {
+  display: flex;
+  align-items: center;
+  min-height: 61px;
+  margin: 20px 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: 17px;
+  font-weight: 600;
+}
+.phone-countdown { padding-top: 12px; }
+
+/* Appearance */
+.phone-colors {
+  display: grid;
+  grid-template-columns: repeat(6, 48px);
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+@container (width < 288px) {
+  .phone-colors { grid-template-columns: repeat(3, 48px); }
+}
+.phone-color { display: grid; place-items: center; height: 48px; border-radius: 50%; }
+.phone-color::before {
+  content: "";
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: var(--phone-color) content-box;
+}
+.phone-color[aria-pressed="true"]::before { border-color: var(--ink); }
+
+.phone-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+.phone-switch {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  padding: 2px;
+  border: 2px solid var(--muted);
+  border-radius: 16px;
+}
+.phone-switch::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--muted);
+  transform: scale(0.667);
+}
+[aria-checked="true"] > .phone-switch { border-color: var(--accent); background: var(--accent); }
+[aria-checked="true"] > .phone-switch::after { background: #fff; transform: translateX(20px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone-option span { transition: border-color 150ms; }
+  .phone-switch, .phone-switch::after { transition: 150ms; transition-property: background-color, border-color, transform; }
+}

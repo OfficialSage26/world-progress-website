@@ -1,23 +1,27 @@
-# World Progress — Website
+# World Progress website
 
-Landing page for World Progress, a minimalist Android app that shows how much
-of today, this week, this month, and the year has already passed — with home
-screen widgets that never go stale. The APK is published on this repo's
+The landing page for World Progress, a small Android app that shows how much of
+your day, week, month and year has passed. The app itself is on this repo's
 [releases page](https://github.com/OfficialSage26/world-progress-website/releases/latest).
 
-## Structure
+Everything on the page is live and drawn in the browser. There are no
+libraries, no trackers and no build step.
 
-- `index.html` — the whole site (single page, no build step)
-- `assets/` — logo, favicon, and app screenshots
+## Files
 
-## Run locally
+- `index.html`: the page and its text
+- `css/base.css`: colors, type and the 12-month bar, the same as in the app
+- `css/page.css`: the layout
+- `js/time.js`: the time math, copied from the app
+- `js/page.js`: the large number at the top
+- `js/phone.js`, `css/phone.css`: the working copy of the app's screen
+- `js/widgets.js`, `css/widgets.css`: the home screen widgets
+- `assets/`: icon and favicon
 
-Just open `index.html` in a browser, or serve the folder:
+## See it on your computer
 
-```
-npx serve .
-```
+Open `index.html` in a browser.
 
-## Deploy
+## Publish
 
-The site is fully static — host it on GitHub Pages, Vercel, or Netlify as-is.
+GitHub Pages shows whatever is on `main`.

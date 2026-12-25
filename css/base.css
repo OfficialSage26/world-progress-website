@@ -1,0 +1,56 @@
+/* Colors, type and spacing shared by the whole page. The colors are the app's
+   own (lib/theme.dart). */
+:root {
+  color-scheme: light dark;
+  --canvas: #f7f6f3;
+  --raised: #ffffff;
+  --ink: #1f1e1b;
+  --muted: #6a6861;
+  --hairline: #e6e4df;
+  --track: rgb(31 30 27 / 0.1);
+  /* Behind the widget cards, so they stand out like on a home screen. */
+  --backdrop: #dcd9d1;
+  --accent: #4c8466;
+
+  /* Each device's own font, as in the app. */
+  --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    Roboto, "Helvetica Neue", sans-serif;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #141311;
+    --raised: #1e1c1a;
+    --ink: #efede7;
+    --muted: #9d998f;
+    --hairline: #2a2825;
+    --track: rgb(239 237 231 / 0.1);
+    --backdrop: #2c2a26;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Digits keep their place while they change. */
+.figure { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+/* A year bar: 12 slices, one per month. Set --part (0 to 1) on each, and
+   --bar for another height. */
+.year-bar { --bar: 12px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; height: var(--bar); }
+.year-bar i { position: relative; overflow: hidden; border-radius: 2px; background: var(--track); }
+.year-bar i:first-child { border-radius: calc(var(--bar) / 2) 2px 2px calc(var(--bar) / 2); }
+.year-bar i:last-child { border-radius: 2px calc(var(--bar) / 2) calc(var(--bar) / 2) 2px; }
+.year-bar i::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--accent); transform: scaleX(var(--part, 0)); transform-origin: left;
+}

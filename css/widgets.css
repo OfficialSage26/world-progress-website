@@ -1,0 +1,88 @@
+/* The Android widgets, with the sizes from the app's own layouts. */
+#widgets { container-type: inline-size; max-width: 420px; }
+
+.widget-screen {
+  /* One Android dp. The widgets have their real size (340 wide together) and
+     only shrink once the panel's padding is down to 14px. */
+  --dp: min(1px, (100cqi - 28px) / 340);
+  display: grid;
+  grid-template-columns: repeat(2, calc(160 * var(--dp)));
+  justify-content: center;
+  gap: calc(20 * var(--dp));
+  padding-block: calc(50cqi - 170 * var(--dp));
+  border-radius: 28px;
+  background: var(--backdrop);
+  /* Keep the pictures when Windows high contrast replaces the page's colors. */
+  forced-color-adjust: none;
+}
+
+.widget-card {
+  height: calc(160 * var(--dp));
+  border-radius: calc(28 * var(--dp));
+  background: var(--canvas);
+}
+.widget-wide, .widget-strip { grid-column: 1 / -1; }
+.widget-strip { height: calc(76 * var(--dp)); }
+
+.widget-face {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(16 * var(--dp));
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.widget-percent { color: var(--ink); }
+
+/* A date that doesn't fit wraps to a second line, which is cut off. That works
+   for every language and font, unlike a fixed width. */
+.widget-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 12px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.widget-figure {
+  margin-top: auto;
+  font-size: calc(40 * var(--dp));
+  font-weight: 300;
+  line-height: 1.17;
+}
+.widget-figure .widget-percent { letter-spacing: -0.03em; }
+.widget-figure .widget-unit { font-size: 0.5em; }
+.widget-long .widget-square .widget-figure { font-size: calc(34 * var(--dp)); }
+
+.widget-bar {
+  height: calc(10 * var(--dp));
+  margin-top: calc(10 * var(--dp));
+  gap: calc(2.5 * var(--dp));
+}
+.widget-bar i:first-child { border-radius: 5px 2px 2px 5px; }
+.widget-bar i:last-child { border-radius: 2px 5px 5px 2px; }
+
+.widget-strip .widget-face { justify-content: center; padding-block: 0; }
+.widget-strip .widget-row { column-gap: 8px; height: 24px; line-height: 24px; }
+.widget-strip .widget-percent { font-size: 18px; }
+.widget-strip .widget-date { font-size: 12px; }
+.widget-strip .widget-bar { height: calc(8 * var(--dp)); margin-top: calc(8 * var(--dp)); }
+
+/* The ring and its text lie on top of each other. */
+.widget-ring .widget-face { display: grid; place-items: center; padding: calc(14 * var(--dp)); }
+.widget-ring .widget-face > * { grid-area: 1 / 1; }
+.widget-ring-picture { width: calc(132 * var(--dp)); height: calc(132 * var(--dp)); }
+.widget-ring-track, .widget-ring-fill { fill: none; stroke-width: 32; }
+/* 12 slices of 113.664 and 12 gaps, together exactly one turn (r = 240). */
+.widget-ring-track { stroke: var(--track); stroke-dasharray: 113.664 12; }
+.widget-ring-fill { stroke: var(--accent); }
+.widget-ring-text { text-align: center; line-height: 1.17; }
+.widget-ring-text .widget-percent { font-size: max(16px, calc(20 * var(--dp))); letter-spacing: -0.02em; }
+.widget-ring-text .widget-unit { font-size: 11px; }
+.widget-ring-text .widget-year { display: block; margin-top: 2px; font-size: 12px; }
+.widget-long .widget-ring-text .widget-percent { font-size: 16px; }
